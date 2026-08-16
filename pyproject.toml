@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aoml"
+version = "0.1.0"
+description = "Atomic Orbital Machine Learning (AOML) / Schrödinger Potential Networks (SPN): quantum wavefunction-based ML with dual Schrödinger-potential and density-matrix inference paths."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Mahdi Shahsavari", email = "mahdi.shahsavari79@gmail.com" },
+]
+maintainers = [
+    { name = "Mahdi Shahsavari", email = "mahdi.shahsavari79@gmail.com" },
+]
+keywords = [
+    "machine-learning",
+    "quantum-inspired",
+    "schrodinger-equation",
+    "hilbert-space",
+    "density-matrix",
+    "pytorch",
+    "scikit-learn",
+    "classification",
+    "regression",
+    "clustering",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+# ---- These are installed AUTOMATICALLY by `pip install aoml` ----
+# Libraries should use LOWER bounds (>=), never strict pins (==),
+# so users' existing environments are not broken.
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.23",
+    "scikit-learn>=1.2",
+]
+
+# Optional extras:  pip install aoml[dev]
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "build>=1.0",
+    "twine>=4.0",
+    "ruff>=0.4",
+]
+examples = [
+    "matplotlib>=3.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/mahdishahsavari/aoml"
+Documentation = "https://github.com/mahdishahsavari/aoml#readme"
+Repository = "https://github.com/mahdishahsavari/aoml"
+Issues = "https://github.com/mahdishahsavari/aoml/issues"
+
+[tool.setuptools.packages.find]
+include = ["aoml*"]
+exclude = ["tests*", "docs*", "examples*"]
+
+[tool.setuptools.package-data]
+aoml = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

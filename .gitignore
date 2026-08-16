@@ -1,0 +1,6 @@
+dist/
+build/
+*.egg-info/
+__pycache__/
+.venv/
+my_guide_to_run.md
