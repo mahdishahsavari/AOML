@@ -10,10 +10,10 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
 authors = [
-    { name = "Mahdi Shahsavari", email = "mahdi.shahsavari79@gmail.com" },
+    { name = "Mahdi Shahsavari", email = "m.shahsavari@khu.ac.ir" },
 ]
 maintainers = [
-    { name = "Mahdi Shahsavari", email = "mahdi.shahsavari79@gmail.com" },
+    { name = "Mahdi Shahsavari", email = "m.shahsavari@khu.ac.ir" },
 ]
 keywords = [
     "machine-learning",
@@ -64,14 +64,15 @@ examples = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/mahdishahsavari/aoml"
-Documentation = "https://github.com/mahdishahsavari/aoml#readme"
-Repository = "https://github.com/mahdishahsavari/aoml"
-Issues = "https://github.com/mahdishahsavari/aoml/issues"
+Homepage = "https://github.com/mahdishahsavari/AOML"
+Documentation = "https://github.com/mahdishahsavari/AOML#readme"
+Repository = "https://github.com/mahdishahsavari/AOML"
+Issues = "https://github.com/mahdishahsavari/AOML/issues"
+Preprint = "https://www.researchsquare.com/article/rs-11852154/v1"
 
 [tool.setuptools.packages.find]
 include = ["aoml*"]
-exclude = ["tests*", "docs*", "examples*"]
+exclude = ["tests*", "docs*", "examples*", "assets*"]
 
 [tool.setuptools.package-data]
 aoml = ["py.typed"]

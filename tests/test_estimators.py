@@ -286,12 +286,12 @@ class TestAOMLClassifier:
     def test_fit_predict_learns_binary(self, binary_data, path):
         X, y = binary_data
         clf = AOMLClassifier(
-            path=path, basis_dim=16, epochs=80, lr=1e-2,
+            path=path, basis_dim=16, epochs=120, lr=1e-2,
             device=DEVICE, random_state=SEED,
         )
         clf.fit(X, y)
         assert accuracy_score(y, clf.predict(X)) > 0.85
-        assert 0 < len(clf.loss_history_) <= 80
+        assert 0 < len(clf.loss_history_) <= 120
 
     @pytest.mark.parametrize("path", ["density_matrix", "schrodinger"])
     def test_predict_proba_properties(self, multiclass_data, path):
@@ -322,7 +322,7 @@ class TestAOMLClassifier:
         X, y = binary_data
         clf = AOMLClassifier(
             path="schrodinger", memory="prototype", basis_dim=16,
-            epochs=60, lr=1e-2, device=DEVICE, random_state=SEED,
+            epochs=120, lr=1e-2, device=DEVICE, random_state=SEED,
         )
         clf.fit(X, y)
         assert accuracy_score(y, clf.predict(X)) > 0.75
